@@ -191,6 +191,13 @@ p + p{margin-top:22px}
 .btn:hover .arrow{transform:translateX(4px)}
 .brand-note{margin-top:18px;font-family:var(--sans);font-size:9.5px;letter-spacing:.12em;color:var(--taupe);line-height:1.9}
 .brand-note span{display:block}
+.brand-channels{margin-top:clamp(30px,3.8vw,40px);padding-top:clamp(20px,2.4vw,26px);border-top:1px solid var(--line-soft)}
+.ch-head{font-family:var(--sans);font-size:8.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--taupe);margin-bottom:14px}
+.ch-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.ch-list a{display:inline-flex;align-items:baseline;gap:8px;padding:9px 13px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:var(--sans);font-size:9px;letter-spacing:.18em;text-transform:uppercase;line-height:1;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.ch-list a .ch-h{font-family:var(--sans);font-size:8px;letter-spacing:.06em;text-transform:none;color:var(--taupe);transition:color .35s var(--ease)}
+.ch-list a:hover,.ch-list a:focus-visible{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.ch-list a:hover .ch-h,.ch-list a:focus-visible .ch-h{color:rgba(250,248,244,.62)}
 .scrim{position:fixed;inset:0;z-index:85;background:rgba(31,30,28,.34);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
 .scrim.open{opacity:1;visibility:visible}
 
@@ -560,6 +567,16 @@ body.lb-open{overflow:hidden}
               <span class="ko">스마트스토어</span><span class="en">Smart store</span><span class="arrow" aria-hidden="true">→</span>
             </a>
           </div>
+          <div class="brand-channels reveal">
+            <div class="ch-head"><span class="ko">채널</span><span class="en">Channels</span></div>
+            <ul class="ch-list">
+              <li><a href="https://www.instagram.com/eastm_hadar/" target="_blank" rel="noopener">Instagram<span class="ch-h">@eastm_hadar</span></a></li>
+              <li><a href="https://www.threads.com/@eastm_hadar" target="_blank" rel="noopener">Threads<span class="ch-h">@eastm_hadar</span></a></li>
+              <li><a href="https://blog.naver.com/hadar_official" target="_blank" rel="noopener">Naver Blog<span class="ch-h">hadar_official</span></a></li>
+              <li><a href="https://medium.com/@rodyykr" target="_blank" rel="noopener">Medium<span class="ch-h">@rodyykr</span></a></li>
+              <li><a href="https://note.com/hadar_official" target="_blank" rel="noopener">note<span class="ch-h">JP</span></a></li>
+            </ul>
+          </div>
           <p class="brand-note reveal">
             <span class="ko">하다르 로고를 누르면 두 곳 중 하나를 골라 바로 이동할 수 있습니다.</span>
             <span class="en">Press the HADAR logo to choose where to go.</span>
@@ -585,38 +602,26 @@ body.lb-open{overflow:hidden}
           </button>
           <figcaption class="g-cap"><b><span class="ko">브라이트닝 &amp; 배리어 케어</span><span class="en">Brightening &amp; Barrier Care</span></b></figcaption>
         </figure>
-        <figure class="g-item reveal">
-          <button class="g-btn" type="button" data-lightbox data-cap="03 · Texture — Ivory Silk" aria-label="텍스처 컷 크게 보기">
-            <img src="assets/hadar-5.jpg" alt="아이보리 실크 위에 놓인 앰플 한 방울" width="1100" height="1375" loading="lazy" decoding="async">
-          </button>
-          <figcaption class="g-cap"><b><span class="ko">텍스처</span><span class="en">Texture</span></b></figcaption>
-        </figure>
         <figure class="g-item reveal d1">
-          <button class="g-btn" type="button" data-lightbox data-cap="04 · Vanity" aria-label="배니티 위의 앰플 컷 크게 보기">
+          <button class="g-btn" type="button" data-lightbox data-cap="03 · Vanity" aria-label="배니티 위의 앰플 컷 크게 보기">
             <img src="assets/hadar-6.jpg" alt="금빛 조명이 비치는 대리석 배니티 위의 하다르 앰플" width="1100" height="1379" loading="lazy" decoding="async">
           </button>
           <figcaption class="g-cap"><b><span class="ko">배니티</span><span class="en">Vanity</span></b></figcaption>
         </figure>
         <figure class="g-item reveal d2">
-          <button class="g-btn" type="button" data-lightbox data-cap="05 · Holiday — Evening Light" aria-label="호텔 홀리데이 컷 크게 보기">
-            <img src="assets/hadar-7.jpg" alt="호텔 창가, 크리스마스 불빛 아래의 하다르 앰플" width="1086" height="1448" loading="lazy" decoding="async">
-          </button>
-          <figcaption class="g-cap"><b><span class="ko">홀리데이</span><span class="en">Holiday</span></b></figcaption>
-        </figure>
-        <figure class="g-item wide reveal">
-          <button class="g-btn" type="button" data-lightbox data-cap="06 · HADAR — Winter" aria-label="눈 내리는 문과 하다르 쇼핑백 컷 크게 보기">
+          <button class="g-btn" type="button" data-lightbox data-cap="04 · HADAR — Winter" aria-label="눈 내리는 문과 하다르 쇼핑백 컷 크게 보기">
             <img src="assets/hadar-3.jpg" alt="눈 내리는 문 앞에 놓인 하다르 쇼핑백" width="1000" height="1226" loading="lazy" decoding="async">
           </button>
           <figcaption class="g-cap"><b><span class="ko">겨울, 문 앞에</span><span class="en">Winter</span></b></figcaption>
         </figure>
-        <figure class="g-item wide reveal d1">
-          <button class="g-btn" type="button" data-lightbox data-cap="07 · Red Ribbon" aria-label="레드 리본 앰플 컷 크게 보기">
+        <figure class="g-item reveal d3">
+          <button class="g-btn" type="button" data-lightbox data-cap="05 · Red Ribbon" aria-label="레드 리본 앰플 컷 크게 보기">
             <img src="assets/hadar-8.jpg" alt="레드 리본으로 묶은 하다르 루미세라 앰플" width="1085" height="1450" loading="lazy" decoding="async">
           </button>
           <figcaption class="g-cap"><b><span class="ko">레드 리본</span><span class="en">Red Ribbon</span></b></figcaption>
         </figure>
         <figure class="g-item full reveal">
-          <button class="g-btn contain" type="button" data-lightbox data-cap="08 · The Name" aria-label="이름에 담은 마음 카드 크게 보기">
+          <button class="g-btn contain" type="button" data-lightbox data-cap="06 · The Name" aria-label="이름에 담은 마음 카드 크게 보기">
             <img src="assets/hadar-4.jpg" alt="이스트엠과 하다르의 이름에 담은 마음 카드" width="1000" height="1202" loading="lazy" decoding="async">
           </button>
           <figcaption class="g-cap"><b><span class="ko">이름에 담은 마음</span><span class="en">The Name</span></b></figcaption>
