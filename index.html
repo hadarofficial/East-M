@@ -626,7 +626,7 @@ body.lb-open{overflow:hidden}
       <div class="gallery">
         <figure class="g-item wide reveal">
           <button class="g-btn" type="button" data-lightbox data-cap="01 · LumiSera Ampoule 30 ml" aria-label="루미세라 앰플 컷 크게 보기">
-            <img src="assets/hadar-1.jpg" alt="리본을 두른 하다르 루미세라 앰플 30ml 제품 컷" width="1000" height="1356" loading="eager" decoding="async">
+            <img src="assets/hadar-1.jpg" data-src-ko="assets/hadar-1.jpg" data-src-en="assets/hadar-1-en.jpg" alt="리본을 두른 하다르 루미세라 앰플 30ml 제품 컷" data-alt-ko="리본을 두른 하다르 루미세라 앰플 30ml 제품 컷" data-alt-en="HADAR LumiSera Ampoule 30 ml tied with a white ribbon" width="1000" height="1356" loading="eager" decoding="async">
           </button>
           <figcaption class="g-cap"><b><span class="ko">루미세라 앰플</span><span class="en">LumiSera Ampoule</span></b><span>30 ml</span></figcaption>
         </figure>
@@ -644,7 +644,7 @@ body.lb-open{overflow:hidden}
         </figure>
         <figure class="g-item reveal d2">
           <button class="g-btn" type="button" data-lightbox data-cap="04 · HADAR — Winter" aria-label="눈 내리는 문과 하다르 쇼핑백 컷 크게 보기">
-            <img src="assets/hadar-3.jpg" alt="눈 내리는 문 앞에 놓인 하다르 쇼핑백" width="1000" height="1226" loading="lazy" decoding="async">
+            <img src="assets/hadar-3.jpg" data-src-ko="assets/hadar-3.jpg" data-src-en="assets/hadar-3-en.jpg" alt="눈 내리는 문 앞에 놓인 하다르 쇼핑백" data-alt-ko="눈 내리는 문 앞에 놓인 하다르 쇼핑백" data-alt-en="HADAR shopping bag on the step of a door in the snow" width="1000" height="1226" loading="lazy" decoding="async">
           </button>
           <figcaption class="g-cap"><b><span class="ko">겨울, 문 앞에</span><span class="en">Winter</span></b></figcaption>
         </figure>
@@ -801,6 +801,12 @@ body.lb-open{overflow:hidden}
       var on=b.getAttribute('data-set-lang')===lang;
       b.classList.toggle('is-active',on);
       b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    document.querySelectorAll('[data-src-ko][data-src-en]').forEach(function(im){
+      var src=im.getAttribute('data-src-'+lang);
+      if(src && im.getAttribute('src')!==src) im.setAttribute('src',src);
+      var alt=im.getAttribute('data-alt-'+lang)||im.getAttribute('data-alt-ko');
+      if(alt) im.setAttribute('alt',alt);
     });
     try{localStorage.setItem('eastm-lang',lang);}catch(e){}
   }
