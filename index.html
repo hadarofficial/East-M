@@ -337,7 +337,7 @@ body.lb-open{overflow:hidden}
 .film-float.in:hover{box-shadow:0 22px 48px -22px rgba(31,30,28,.55),0 2px 12px -6px rgba(31,30,28,.24)}
 .film-float .ff-open{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:inherit;-webkit-appearance:none;appearance:none}
 .film-float .ff-media{display:block;position:relative;overflow:hidden;background:var(--ivory-deep)}
-.film-float video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:var(--ivory-deep)}
+.film-float video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:var(--ivory-deep);pointer-events:none}
 .film-float .ff-cap{display:block;padding:8px 10px 9px;border-top:1px solid var(--line-soft);font-family:var(--sans);font-size:7.5px;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .film-float .ff-cap-short{display:none}
 .film-float .ff-close{position:absolute;top:-9px;right:-9px;z-index:2;width:22px;height:22px;padding:0;border:1px solid var(--line);border-radius:50%;background:rgba(250,248,244,.96);color:var(--ink-soft);font-family:var(--sans);font-size:11px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px -6px rgba(31,30,28,.4);transition:background .3s var(--ease),color .3s var(--ease)}
@@ -351,8 +351,8 @@ body.lb-open{overflow:hidden}
 }
 
 /* ───────── campaign film: modal ───────── */
-.film-modal{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,44px);background:rgba(22,21,19,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
-.film-modal.open{opacity:1;visibility:visible}
+.film-modal{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,44px);background:rgba(22,21,19,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s}
+.film-modal.open{opacity:1;visibility:visible;transition:opacity .4s var(--ease),visibility 0s}
 .film-modal figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
 .film-modal video{display:block;width:auto;height:auto;max-width:min(430px,100%);max-height:calc(100svh - 132px);background:#0E0D0C;box-shadow:0 40px 90px -30px rgba(0,0,0,.75)}
 .film-modal figcaption{font-family:var(--sans);font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(250,248,244,.62);text-align:center;line-height:1.8}
@@ -1017,14 +1017,16 @@ body.film-open{overflow:hidden}
         try{ pr=filmVideo.play(); }catch(err){}
         if(pr&&pr.catch) pr.catch(function(){ filmVideo.muted=true; filmPlay(filmVideo); });
       }
-      if(filmClose) filmClose.focus({preventScroll:true});
+      if(filmClose){ void filmModal.offsetWidth; filmClose.focus({preventScroll:true}); }
     }
     function filmCloseModal(){
       filmModal.classList.remove('open');
       filmModal.setAttribute('aria-hidden','true');
       document.body.classList.remove('film-open');
       if(filmVideo) filmVideo.pause();
-      if(filmLastFocus&&filmLastFocus.focus) filmLastFocus.focus({preventScroll:true});
+      var back=filmOpenBtn||filmLastFocus;
+      if(filmDismissed) back=filmLastFocus;
+      if(back&&back.focus) back.focus({preventScroll:true});
       if(!filmDismissed) filmPlay(filmMini);
     }
     function filmDismiss(e){
@@ -1050,9 +1052,10 @@ body.film-open{overflow:hidden}
       if(e.key==='Tab'){
         var f=[filmClose,filmVideo].filter(Boolean);
         if(!f.length) return;
-        var first=f[0], last=f[f.length-1];
-        if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
-        else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+        var first=f[0], last=f[f.length-1], act=document.activeElement;
+        if(!filmModal.contains(act)){ e.preventDefault(); first.focus(); return; }
+        if(e.shiftKey&&act===first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey&&act===last){ e.preventDefault(); first.focus(); }
       }
     });
   }
