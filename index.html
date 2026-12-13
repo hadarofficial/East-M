@@ -331,6 +331,35 @@ body.lb-open{overflow:hidden}
   .reveal{opacity:1;transform:none}
 }
 
+/* ───────── campaign film: floating mini card ───────── */
+.film-float{position:fixed;right:22px;bottom:22px;z-index:72;width:148px;display:block;background:var(--ivory);border:1px solid var(--line);box-shadow:0 18px 42px -24px rgba(31,30,28,.5),0 2px 10px -6px rgba(31,30,28,.22);opacity:0;visibility:hidden;transform:translateY(14px) scale(.985);transition:opacity .7s var(--ease),transform .7s var(--ease),visibility .7s,box-shadow .5s var(--ease)}
+.film-float.in{opacity:1;visibility:visible;transform:none}
+.film-float.in:hover{box-shadow:0 22px 48px -22px rgba(31,30,28,.55),0 2px 12px -6px rgba(31,30,28,.24)}
+.film-float .ff-open{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:inherit;-webkit-appearance:none;appearance:none}
+.film-float .ff-media{display:block;position:relative;overflow:hidden;background:var(--ivory-deep)}
+.film-float video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:var(--ivory-deep)}
+.film-float .ff-cap{display:block;padding:8px 10px 9px;border-top:1px solid var(--line-soft);font-family:var(--sans);font-size:7.5px;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.film-float .ff-cap-short{display:none}
+.film-float .ff-close{position:absolute;top:-9px;right:-9px;z-index:2;width:22px;height:22px;padding:0;border:1px solid var(--line);border-radius:50%;background:rgba(250,248,244,.96);color:var(--ink-soft);font-family:var(--sans);font-size:11px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px -6px rgba(31,30,28,.4);transition:background .3s var(--ease),color .3s var(--ease)}
+.film-float .ff-close:hover,.film-float .ff-close:focus-visible{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+@media (max-width:640px){
+  .film-float{width:104px;right:14px;bottom:14px}
+  .film-float .ff-cap{padding:6px 7px 7px;font-size:6.5px;letter-spacing:.12em}
+  .film-float .ff-cap-full{display:none}
+  .film-float .ff-cap-short{display:inline}
+  .film-float .ff-close{top:-8px;right:-8px;width:20px;height:20px;font-size:10px}
+}
+
+/* ───────── campaign film: modal ───────── */
+.film-modal{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,44px);background:rgba(22,21,19,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+.film-modal.open{opacity:1;visibility:visible}
+.film-modal figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.film-modal video{display:block;width:auto;height:auto;max-width:min(430px,100%);max-height:calc(100svh - 132px);background:#0E0D0C;box-shadow:0 40px 90px -30px rgba(0,0,0,.75)}
+.film-modal figcaption{font-family:var(--sans);font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(250,248,244,.62);text-align:center;line-height:1.8}
+.film-modal .fm-close{position:absolute;top:clamp(10px,2.4vw,22px);right:clamp(12px,2.6vw,26px);background:none;border:0;color:#F1ECE1;font-family:var(--sans);font-size:10px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;padding:12px;opacity:.7;transition:opacity .3s}
+.film-modal .fm-close:hover,.film-modal .fm-close:focus-visible{opacity:1}
+body.film-open{overflow:hidden}
+
 /* ───────── responsive ───────── */
 @media (max-width:1024px){
   .section-grid{grid-template-columns:200px minmax(0,1fr);gap:40px}
@@ -754,6 +783,26 @@ body.lb-open{overflow:hidden}
   </div>
 </footer>
 
+<!-- campaign film: floating mini card -->
+<div class="film-float" id="filmFloat" aria-hidden="true">
+  <button class="ff-open" id="filmOpen" type="button" aria-label="하다르 캠페인 필름 보기 — Campaign Film">
+    <span class="ff-media">
+      <video id="filmMiniVideo" src="assets/hadar-film.mp4" poster="assets/hadar-film-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+    </span>
+    <span class="ff-cap"><span class="ff-cap-full">HADAR · CAMPAIGN FILM</span><span class="ff-cap-short">HADAR · FILM</span></span>
+  </button>
+  <button class="ff-close" id="filmDismiss" type="button" aria-label="광고 닫기 — Close">✕</button>
+</div>
+
+<!-- campaign film: centred modal -->
+<div class="film-modal" id="filmModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="하다르 캠페인 필름 — HADAR Campaign Film">
+  <button class="fm-close" id="filmModalClose" type="button" aria-label="영상 닫기 — Close film">Close ✕</button>
+  <figure>
+    <video id="filmModalVideo" src="assets/hadar-film.mp4" poster="assets/hadar-film-poster.jpg" controls autoplay loop playsinline preload="metadata"></video>
+    <figcaption>HADAR · LUMICERA AMPOULE — CAMPAIGN FILM</figcaption>
+  </figure>
+</div>
+
 <script>
 (function(){
   var root=document.documentElement;
@@ -930,6 +979,83 @@ body.lb-open{overflow:hidden}
     else if(e.key==='ArrowLeft') lbShow(gIdx-1);
     else if(e.key==='ArrowRight') lbShow(gIdx+1);
   });
+
+  /* ── campaign film: floating mini card + centred modal ── */
+  var filmFloat=document.getElementById('filmFloat'),
+      filmMini=document.getElementById('filmMiniVideo'),
+      filmModal=document.getElementById('filmModal'),
+      filmVideo=document.getElementById('filmModalVideo'),
+      filmClose=document.getElementById('filmModalClose'),
+      filmDismissBtn=document.getElementById('filmDismiss'),
+      filmOpenBtn=document.getElementById('filmOpen');
+  if(filmFloat&&filmModal){
+    var FILM_KEY='eastm-film-dismissed';
+    var filmDismissed=false, filmTimer=null, filmLastFocus=null;
+    try{ filmDismissed=sessionStorage.getItem(FILM_KEY)==='1'; }catch(err){}
+
+    function filmPlay(v){
+      if(!v) return;
+      try{ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }catch(err){}
+    }
+    function filmShowCard(){
+      if(filmDismissed) return;
+      filmFloat.classList.add('in');
+      filmFloat.setAttribute('aria-hidden','false');
+      filmPlay(filmMini);
+    }
+    function filmOpen(){
+      if(filmDismissed) return;
+      filmLastFocus=document.activeElement;
+      filmModal.classList.add('open');
+      filmModal.setAttribute('aria-hidden','false');
+      document.body.classList.add('film-open');
+      if(filmMini) filmMini.pause();
+      if(filmVideo){
+        filmVideo.muted=false;
+        try{ filmVideo.currentTime=0; }catch(err){}
+        var pr=null;
+        try{ pr=filmVideo.play(); }catch(err){}
+        if(pr&&pr.catch) pr.catch(function(){ filmVideo.muted=true; filmPlay(filmVideo); });
+      }
+      if(filmClose) filmClose.focus({preventScroll:true});
+    }
+    function filmCloseModal(){
+      filmModal.classList.remove('open');
+      filmModal.setAttribute('aria-hidden','true');
+      document.body.classList.remove('film-open');
+      if(filmVideo) filmVideo.pause();
+      if(filmLastFocus&&filmLastFocus.focus) filmLastFocus.focus({preventScroll:true});
+      if(!filmDismissed) filmPlay(filmMini);
+    }
+    function filmDismiss(e){
+      if(e){ e.stopPropagation(); e.preventDefault(); }
+      filmDismissed=true;
+      clearTimeout(filmTimer);
+      filmFloat.classList.remove('in');
+      filmFloat.setAttribute('aria-hidden','true');
+      if(filmMini) filmMini.pause();
+      if(filmModal.classList.contains('open')) filmCloseModal();
+      try{ sessionStorage.setItem(FILM_KEY,'1'); }catch(err){}
+    }
+
+    if(!filmDismissed){ filmTimer=setTimeout(filmShowCard,1200); }
+
+    if(filmOpenBtn) filmOpenBtn.addEventListener('click',filmOpen);
+    if(filmDismissBtn) filmDismissBtn.addEventListener('click',filmDismiss);
+    if(filmClose) filmClose.addEventListener('click',filmCloseModal);
+    filmModal.addEventListener('click',function(e){ if(e.target===filmModal) filmCloseModal(); });
+    document.addEventListener('keydown',function(e){
+      if(!filmModal.classList.contains('open')) return;
+      if(e.key==='Escape'){ filmCloseModal(); return; }
+      if(e.key==='Tab'){
+        var f=[filmClose,filmVideo].filter(Boolean);
+        if(!f.length) return;
+        var first=f[0], last=f[f.length-1];
+        if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+      }
+    });
+  }
 })();
 </script>
 </body>
