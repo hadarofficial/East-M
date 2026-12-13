@@ -334,6 +334,8 @@ body.lb-open{overflow:hidden}
   .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
   .g-item,.g-item.wide{grid-column:span 2}
   .g-item.full{grid-column:span 4}
+  /* 5장이 2 + 2 + 1로 떨어질 때 마지막 장은 가운데로 */
+  .gallery > .g-item:last-child{grid-column:2 / span 2}
 }
 @media (max-width:860px){
   .nav{display:none}
@@ -351,6 +353,7 @@ body.lb-open{overflow:hidden}
 @media (max-width:760px){
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .g-item,.g-item.wide{grid-column:span 1}
+  .gallery > .g-item:last-child{grid-column:1 / -1}
   .gallery-head{flex-direction:column;align-items:flex-start;gap:10px}
 }
 @media (max-width:520px){
