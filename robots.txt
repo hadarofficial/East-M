@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hadarofficial.github.io/eastm/sitemap.xml
