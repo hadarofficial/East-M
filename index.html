@@ -200,10 +200,13 @@ p + p{margin-top:22px}
 .gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.7vw,22px);margin-top:clamp(26px,3.4vw,38px)}
 .g-item{margin:0;position:relative;grid-column:span 2}
 .g-item.wide{grid-column:span 3}
+.g-item.full{grid-column:span 6}
 .g-btn{display:block;width:100%;padding:0;border:0;background:var(--ivory-deep);cursor:zoom-in;position:relative;overflow:hidden;line-height:0;aspect-ratio:3/4}
 .g-btn img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform 1.2s var(--ease),filter .6s var(--ease)}
 .g-btn.pos-right img{object-position:76% 47%}
 .g-btn.pos-high img{object-position:50% 38%}
+.g-btn.contain{aspect-ratio:auto;height:clamp(300px,46vw,580px);background:var(--sand);display:flex;align-items:center;justify-content:center;padding:clamp(14px,2vw,30px)}
+.g-btn.contain img{width:auto;height:100%;max-width:100%;object-fit:contain;transition:transform 1.2s var(--ease)}
 .g-btn::after{content:"";position:absolute;inset:0;background:rgba(31,30,28,0);transition:background .5s var(--ease);pointer-events:none}
 .g-btn:hover img{transform:scale(1.02)}
 .g-btn:hover::after{background:rgba(31,30,28,.05)}
@@ -311,6 +314,7 @@ body.lb-open{overflow:hidden}
   .section-grid{grid-template-columns:200px minmax(0,1fr);gap:40px}
   .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
   .g-item,.g-item.wide{grid-column:span 2}
+  .g-item.full{grid-column:span 4}
 }
 @media (max-width:860px){
   .nav{display:none}
@@ -332,6 +336,8 @@ body.lb-open{overflow:hidden}
 }
 @media (max-width:520px){
   .gallery{grid-template-columns:1fr}
+  .g-item.full{grid-column:span 1}
+  .g-btn.contain{height:clamp(300px,86vw,520px)}
 }
 @media (max-width:520px){
   .hero-sub{letter-spacing:.5em;text-indent:.5em}
@@ -574,8 +580,8 @@ body.lb-open{overflow:hidden}
           <figcaption class="g-cap"><b><span class="ko">루미세라 앰플</span><span class="en">LumiSera Ampoule</span></b><span>30 ml</span></figcaption>
         </figure>
         <figure class="g-item wide reveal d1">
-          <button class="g-btn pos-right" type="button" data-lightbox data-cap="02 · Brightening &amp; Barrier Care" aria-label="모델과 앰플 컷 크게 보기">
-            <img src="assets/hadar-2.jpg" alt="하다르 루미세라 앰플을 든 모델 컷" width="1000" height="940" loading="eager" decoding="async">
+          <button class="g-btn" type="button" data-lightbox data-full="assets/hadar-2-full.jpg" data-cap="02 · Brightening &amp; Barrier Care" aria-label="모델과 앰플 컷 크게 보기">
+            <img src="assets/hadar-2.jpg" alt="하다르 루미세라 앰플을 든 모델" width="520" height="693" loading="eager" decoding="async">
           </button>
           <figcaption class="g-cap"><b><span class="ko">브라이트닝 &amp; 배리어 케어</span><span class="en">Brightening &amp; Barrier Care</span></b></figcaption>
         </figure>
@@ -603,14 +609,14 @@ body.lb-open{overflow:hidden}
           </button>
           <figcaption class="g-cap"><b><span class="ko">겨울, 문 앞에</span><span class="en">Winter</span></b></figcaption>
         </figure>
-        <figure class="g-item reveal d1">
+        <figure class="g-item wide reveal d1">
           <button class="g-btn" type="button" data-lightbox data-cap="07 · Red Ribbon" aria-label="레드 리본 앰플 컷 크게 보기">
             <img src="assets/hadar-8.jpg" alt="레드 리본으로 묶은 하다르 루미세라 앰플" width="1085" height="1450" loading="lazy" decoding="async">
           </button>
           <figcaption class="g-cap"><b><span class="ko">레드 리본</span><span class="en">Red Ribbon</span></b></figcaption>
         </figure>
-        <figure class="g-item reveal d2">
-          <button class="g-btn pos-high" type="button" data-lightbox data-cap="08 · The Name" aria-label="이름에 담은 마음 카드 크게 보기">
+        <figure class="g-item full reveal">
+          <button class="g-btn contain" type="button" data-lightbox data-cap="08 · The Name" aria-label="이름에 담은 마음 카드 크게 보기">
             <img src="assets/hadar-4.jpg" alt="이스트엠과 하다르의 이름에 담은 마음 카드" width="1000" height="1202" loading="lazy" decoding="async">
           </button>
           <figcaption class="g-cap"><b><span class="ko">이름에 담은 마음</span><span class="en">The Name</span></b></figcaption>
@@ -831,7 +837,7 @@ body.lb-open{overflow:hidden}
     if(!gBtns.length) return;
     gIdx=(i+gBtns.length)%gBtns.length;
     var b=gBtns[gIdx], im=b.querySelector('img');
-    lbImg.src=im.getAttribute('src');
+    lbImg.src=b.getAttribute('data-full')||im.getAttribute('src');
     lbImg.alt=im.getAttribute('alt')||'';
     lbCap.textContent=b.getAttribute('data-cap')||'';
     lb.classList.add('open');
