@@ -265,7 +265,8 @@ p + p{margin-top:22px}
 .view > .section:first-child{padding-top:clamp(128px,15vw,182px)}
 #brand{min-height:100svh}
 #contact{background:var(--ivory-deep);min-height:100svh}
-#contact .contact-section{background:transparent;border-top:0}
+#contact .contact-section{background:transparent;border-top:0;min-height:100svh;display:flex;align-items:center}
+#contact .contact-section > .wrap{width:100%}
 .view-h{margin-top:clamp(18px,2.2vw,26px)}
 .addr-val{font-family:var(--serif-en);font-size:clamp(1.02rem,1.5vw,1.14rem);line-height:1.68;letter-spacing:.02em}
 .nav a.is-active{color:var(--ink)}
@@ -373,7 +374,7 @@ p + p{margin-top:22px}
 
 <main id="main">
 
-  <section class="view is-active" id="eastm" data-view="eastm" aria-label="이스트엠">
+  <section class="view is-active" id="eastm" data-view="eastm" aria-label="이스트엠 East M">
   <!-- HERO -->
   <section class="hero">
     <div class="hero-lockup">
@@ -497,7 +498,7 @@ p + p{margin-top:22px}
 
   </section>
 
-  <section class="view" id="brand" data-view="brand" aria-label="브랜드">
+  <section class="view" id="brand" data-view="brand" aria-label="브랜드 Brand">
   <!-- 03 BRAND -->
   <section class="section brand-section">
     <div class="wrap">
@@ -559,7 +560,7 @@ p + p{margin-top:22px}
 
   </section>
 
-  <section class="view" id="contact" data-view="contact" aria-label="컨택">
+  <section class="view" id="contact" data-view="contact" aria-label="컨택 Contact">
   <!-- 05 CONTACT -->
   <section class="section contact-section">
     <div class="wrap">
