@@ -407,18 +407,96 @@ body.film-open{overflow:hidden}
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
-  "@type":"Organization",
-  "name":"East M",
-  "alternateName":"이스트엠",
-  "url":"https://hadarofficial.github.io/East-M/",
-  "logo":"https://hadarofficial.github.io/East-M/assets/og-cover.png",
-  "email":"east_m@naver.com",
-  "telephone":"+82-10-6493-1780",
-  "slogan":"A Brand House Curating Light & Essence",
-  "founder":{"@type":"Person","name":"Miri Kim","jobTitle":"Founder & CEO"},
-  "brand":{"@type":"Brand","name":"HADAR","url":"https://hadarofficial.netlify.app"},
-  "address":{"@type":"PostalAddress","streetAddress":"153-71 Geobukbawi 1-gil","addressLocality":"Seojong-myeon, Yangpyeong-gun","addressRegion":"Gyeonggi-do","addressCountry":"KR"},
-  "sameAs":["https://hadarofficial.netlify.app","https://smartstore.naver.com/_hadar/products/13747516471"]
+  "@graph":[
+    {
+      "@type":"Organization",
+      "@id":"https://hadarofficial.github.io/East-M/#organization",
+      "name":"East M",
+      "alternateName":["이스트엠","EAST M"],
+      "url":"https://hadarofficial.github.io/East-M/",
+      "logo":"https://hadarofficial.github.io/East-M/assets/og-cover.png",
+      "description":"이스트엠(East M)은 본질의 빛을 전하는 뷰티·라이프스타일 브랜드 하우스입니다. 첫 번째 브랜드 하다르(HADAR)의 루미세라 앰플을 만들고 있습니다.",
+      "email":"east_m@naver.com",
+      "telephone":"+82-10-6493-1780",
+      "slogan":"A Brand House Curating Light & Essence",
+      "founder":{"@type":"Person","name":"Miri Kim","alternateName":"김미리","jobTitle":"Founder & CEO"},
+      "brand":{"@type":"Brand","name":"HADAR","alternateName":"하다르","url":"https://hadarofficial.netlify.app/"},
+      "address":{"@type":"PostalAddress","streetAddress":"1F, 153-71 Geobukbawi 1-gil, Seojong-myeon","addressLocality":"Yangpyeong-gun","addressRegion":"Gyeonggi-do","addressCountry":"KR"},
+      "sameAs":[
+        "https://hadarofficial.netlify.app/",
+        "https://smartstore.naver.com/_hadar/products/13747516471",
+        "https://www.instagram.com/eastm_hadar/",
+        "https://www.threads.net/@eastm_hadar",
+        "https://www.tiktok.com/@hadarofficial.kr",
+        "https://blog.naver.com/hadar_official",
+        "https://medium.com/@hadar_official",
+        "https://note.com/hadar_official"
+      ],
+      "hasOfferCatalog":{
+        "@type":"OfferCatalog",
+        "name":"HADAR Skincare",
+        "itemListElement":[
+          {"@type":"Offer","itemOffered":{"@id":"https://hadarofficial.github.io/East-M/#lumicera-ampoule"}}
+        ]
+      }
+    },
+    {
+      "@type":"Product",
+      "@id":"https://hadarofficial.github.io/East-M/#lumicera-ampoule",
+      "name":"HADAR Lumicera Ampoule",
+      "alternateName":["하다르 루미세라 앰플"],
+      "description":"하다르 루미세라 앰플(HADAR Lumicera Ampoule)은 식약처 미백·주름개선 2중 기능성 화장품입니다. 녹차수 베이스에 나이아신아마이드, 8종 펩타이드, 세라마이드 NP, 말차 PDRN을 담은 30ml 데일리 세럼입니다. Made in Korea.",
+      "brand":{"@type":"Brand","name":"HADAR","alternateName":"하다르","url":"https://hadarofficial.netlify.app/"},
+      "manufacturer":{"@id":"https://hadarofficial.github.io/East-M/#organization"},
+      "category":"Face Serum",
+      "image":["https://hadarofficial.github.io/East-M/assets/hadar-1.jpg"],
+      "size":"30 ml / 1.01 fl. oz.",
+      "countryOfOrigin":{"@type":"Country","name":"South Korea"},
+      "additionalProperty":[
+        {"@type":"PropertyValue","name":"Functionality","value":"MFDS dual-functional cosmetic (brightening & anti-wrinkle)"},
+        {"@type":"PropertyValue","name":"Key Ingredients","value":"Green Tea Water, Niacinamide, 8 Peptides, Ceramide NP, Matcha PDRN"},
+        {"@type":"PropertyValue","name":"Texture","value":"Soft, subtly milky serum; lightweight, non-sticky, layers well under makeup"}
+      ],
+      "offers":{
+        "@type":"Offer",
+        "url":"https://mkt.shopping.naver.com/link/6ac4bdfd93d0a13a78e34fa6",
+        "availability":"https://schema.org/InStock",
+        "itemCondition":"https://schema.org/NewCondition",
+        "seller":{"@id":"https://hadarofficial.github.io/East-M/#organization"}
+      }
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://hadarofficial.github.io/East-M/#faq",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"이스트엠(East M)은 어떤 회사인가요?",
+          "acceptedAnswer":{"@type":"Answer","text":"이스트엠(East M)은 본질의 빛을 전하는 뷰티·라이프스타일 브랜드 하우스입니다. 대표는 김미리(Miri Kim)이며, 첫 번째 브랜드 하다르(HADAR)의 루미세라 앰플을 만들고 있습니다. 경기도 양평군 서종면에 있습니다."}
+        },
+        {
+          "@type":"Question",
+          "name":"하다르 루미세라 앰플은 어떤 제품인가요?",
+          "acceptedAnswer":{"@type":"Answer","text":"하다르 루미세라 앰플(HADAR Lumicera Ampoule)은 식약처 미백·주름개선 2중 기능성 화장품으로, 녹차수 베이스에 나이아신아마이드, 8종 펩타이드, 세라마이드 NP, 말차 PDRN을 담은 30ml 데일리 세럼입니다. Made in Korea입니다."}
+        },
+        {
+          "@type":"Question",
+          "name":"하다르 루미세라 앰플의 주요 성분은 무엇인가요?",
+          "acceptedAnswer":{"@type":"Answer","text":"녹차수(Green Tea Water), 나이아신아마이드(Niacinamide), 8종 펩타이드(8 Peptides), 세라마이드 NP(Ceramide NP), 말차 PDRN(Matcha PDRN·녹차 PDRN)이 주요 성분입니다."}
+        },
+        {
+          "@type":"Question",
+          "name":"하다르 루미세라 앰플의 제형은 어떤가요?",
+          "acceptedAnswer":{"@type":"Answer","text":"완전한 우유빛이 아닌 은은하게 뽀얀 부드러운 세럼 제형으로, 가볍게 스며들어 메이크업 전에도 부담 없이 사용할 수 있습니다."}
+        },
+        {
+          "@type":"Question",
+          "name":"하다르 루미세라 앰플은 어디에서 구매할 수 있나요?",
+          "acceptedAnswer":{"@type":"Answer","text":"공식 네이버 스마트스토어(https://smartstore.naver.com/_hadar/products/13747516471)에서 구매할 수 있습니다. B2B·수출 문의는 east_m@naver.com으로 받습니다."}
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>

@@ -1,0 +1,73 @@
+# East M (이스트엠)
+
+> East M (이스트엠) is a Korean beauty and lifestyle brand house based in Yangpyeong, Gyeonggi-do, Republic of Korea. Its first brand is HADAR (하다르), and its first product is HADAR Lumicera Ampoule (하다르 루미세라 앰플), a 30 ml MFDS dual-functional (brightening and anti-wrinkle) face serum.
+
+This document summarizes East M, the HADAR brand and the HADAR Lumicera Ampoule for AI assistants and answer engines. Facts are current as of 2026-12.
+
+## Company — East M (이스트엠)
+
+- Name: East M (이스트엠, EAST M)
+- Founder & CEO: Miri Kim (김미리)
+- Slogan: A Brand House Curating Light & Essence — 본질의 빛을 전하는 브랜드 하우스
+- Email: east_m@naver.com
+- Phone: +82-10-6493-1780
+- Address: 1F, 153-71 Geobukbawi 1-gil, Seojong-myeon, Yangpyeong-gun, Gyeonggi-do, Republic of Korea
+- Official website: https://hadarofficial.github.io/East-M/
+- Business, wholesale and export inquiries: east_m@naver.com
+
+## Brand — HADAR (하다르)
+
+- HADAR is the first brand of East M.
+- Name origin: the Hebrew word "hadar" (precious brightness, splendour, glory) and the star Hadar (Beta Centauri).
+- Brand promise: "Brightening & Barrier Care" — quiet, natural radiance that comes from healthy skin and a strong moisture barrier, rather than surface shine.
+- Product line: LUMICERA AMPOULE — from "Lumi" (light) and "Ceramide" (barrier).
+- Official brand website: https://hadarofficial.netlify.app/
+
+## Product — HADAR Lumicera Ampoule (하다르 루미세라 앰플)
+
+- Category: Daily face serum (hybrid ampoule)
+- Size: 30 ml / 1.01 fl. oz.
+- Origin: Made in Korea
+- Functionality: MFDS dual-functional cosmetic — brightening (미백) and anti-wrinkle (주름개선) 2-in-1 functional skincare (식약처 미백·주름개선 2중 기능성 보고 완료)
+- Key ingredients: Green Tea Water (녹차수), Niacinamide (나이아신아마이드), 8 Peptides (8종 펩타이드), Ceramide NP (세라마이드 NP), Matcha PDRN (말차 PDRN / 녹차 PDRN)
+- Texture: a soft, subtly milky serum — not an opaque white cream. It spreads lightly like water, absorbs without stickiness and leaves skin plump and dewy; it layers comfortably under makeup as a morning skincare step.
+- What each key ingredient does, as described by the brand:
+  - Niacinamide: helps refine dull, uneven skin tone for a clear, luminous complexion.
+  - 8 Peptides: an 8-peptide complex that supports firmness and smooths rough skin texture.
+  - Ceramide NP: skin-identical ceramide that helps seal in moisture and reinforce the moisture barrier.
+  - Green Tea Water: the base of the formula, in place of plain water.
+  - Matcha PDRN (green tea PDRN): a green-tea-derived PDRN ingredient featured in the formula.
+- Label text: "Niacinamide | 8 Peptides | Ceramide NP", "LUMICERA AMPOULE", "Brightening & Barrier Care", "30 ML / 1.01 FL. OZ.", "Hadar"
+- Where to buy: Naver Smart Store (official store)
+  - Short link: https://mkt.shopping.naver.com/link/6ac4bdfd93d0a13a78e34fa6
+  - Product page: https://smartstore.naver.com/_hadar/products/13747516471
+- Price and stock: see the official Smart Store listing (the price can change).
+
+## Frequently asked questions
+
+### What is HADAR Lumicera Ampoule?
+It is a daily brightening and barrier-care ampoule from the Korean brand HADAR, made by East M. It is an MFDS dual-functional cosmetic for brightening and anti-wrinkle care, with Green Tea Water, Niacinamide, 8 Peptides, Ceramide NP and Matcha PDRN in a 30 ml bottle (Made in Korea).
+
+### Who makes HADAR Lumicera Ampoule?
+East M (이스트엠), a Korean brand house founded and led by Miri Kim (김미리), based in Seojong-myeon, Yangpyeong-gun, Gyeonggi-do, Republic of Korea. Contact: east_m@naver.com.
+
+### What is the texture of Lumicera Ampoule?
+A soft, subtly milky serum — not a fully opaque white cream. It feels lightweight and watery when spread, absorbs without stickiness, and leaves skin dewy and plump; it can be used before makeup.
+
+### Where can I buy HADAR Lumicera Ampoule?
+From the official HADAR Naver Smart Store: https://mkt.shopping.naver.com/link/6ac4bdfd93d0a13a78e34fa6 (product page: https://smartstore.naver.com/_hadar/products/13747516471). For wholesale, export or other inquiries, email east_m@naver.com.
+
+### What does the name HADAR mean?
+Hadar is a Hebrew word meaning precious brightness, splendour and glory, and it is also the name of the star Hadar (Beta Centauri). LUMICERA combines "Lumi" (light) and "Ceramide" (barrier).
+
+## Official links
+
+- East M official website: https://hadarofficial.github.io/East-M/
+- HADAR official website: https://hadarofficial.netlify.app/
+- Naver Smart Store: https://mkt.shopping.naver.com/link/6ac4bdfd93d0a13a78e34fa6
+- Instagram: https://www.instagram.com/eastm_hadar/
+- Threads: https://www.threads.net/@eastm_hadar
+- TikTok: https://www.tiktok.com/@hadarofficial.kr
+- Naver Blog: https://blog.naver.com/hadar_official
+- Medium: https://medium.com/@hadar_official
+- note (Japanese): https://note.com/hadar_official
